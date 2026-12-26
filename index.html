@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#191919">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://*.beatsaver.com; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Beat Saber VODs</title>
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="glow" aria-hidden="true"></div>
+<header id="topbar">
+  <a class="logo" href="./" aria-label="Beat Saber VODs"><img src="icon.svg" alt=""><span><b>BEAT</b>VODS</span></a>
+  <a class="avatar-link" href="https://beatsaver.com/profile/4285738" target="_blank" rel="noopener" aria-label="Lekrkoekj on BeatSaver"><img class="avatar" src="https://cdn.beatsaver.com/avatar/4285738.jpg" alt=""></a>
+</header>
+<main id="main">
+  <div class="filters">
+    <label class="search"><input id="search" type="search" placeholder="Search for a player or map" aria-label="Search for a player or map" autocomplete="off"></label>
+    <span id="count" class="dim" role="status"></span>
+  </div>
+  <ol id="list" class="card list"></ol>
+  <button id="more" type="button" hidden>Show more</button>
+  <footer id="updated" class="dim"></footer>
+</main>
+</body>
+</html>
