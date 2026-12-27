@@ -61,7 +61,6 @@ async function getMaps() {
           mapper: clean(map.metadata.levelAuthorName),
           hash: version.hash.toLowerCase(),
           cover: version.coverURL,
-          uploaded: map.uploaded,
         };
       }
       const last = docs.at(-1)?.uploaded;

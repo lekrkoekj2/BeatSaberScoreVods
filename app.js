@@ -9,7 +9,6 @@ const $ = (id) => document.getElementById(id);
 const [search, count, list, more, updated] = ["search", "count", "list", "more", "updated"].map($);
 
 const dateTime = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
-const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
 const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
 const UNITS = [["year", 365 * 86400], ["month", 30 * 86400], ["day", 86400], ["hour", 3600], ["minute", 60]];
 function ago(time) {
@@ -38,7 +37,7 @@ function row({ play, map }) {
       h("p", { class: "who" }, link(player, { class: "player" }, play.player), " played"),
       h("p", { class: "what" }, link(`https://beatsaver.com/maps/${play.map}`, { class: "song" }, map.song, map.sub && h("em", {}, ` ${map.sub}`)),
         h("span", { class: "artist" }, map.artist)),
-      h("p", { class: "dim" }, `Mapped by ${map.mapper}`, map.uploaded && h("span", { class: "uploaded" }, `Uploaded ${date.format(new Date(map.uploaded))}`)),
+      h("p", { class: "dim" }, `Mapped by ${map.mapper}`),
       h("div", { class: "pills" },
         h("span", { class: `pill d-${play.diff}`, title: `${diff} ${mode ?? play.mode}` }, mode && image(play.mode.toLowerCase(), mode), mode ? diff : `${diff} ${play.mode}`),
         play.bl && link(`https://beatleader.com/leaderboard/global/${play.bl}`, { class: "pill beatleader" }, image("beatleader"), "BeatLeader"),
