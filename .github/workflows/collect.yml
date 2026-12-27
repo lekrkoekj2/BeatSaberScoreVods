@@ -53,7 +53,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main # including the plays that were just saved
-      - run: mkdir _site && cp -r index.html ./*.js style.css icon.svg data _site
+      - run: mkdir _site && cp -r index.html ./*.js style.css icon.svg icons data _site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

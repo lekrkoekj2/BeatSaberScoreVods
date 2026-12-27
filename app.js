@@ -9,6 +9,7 @@ const $ = (id) => document.getElementById(id);
 const [search, count, list, more, updated] = ["search", "count", "list", "more", "updated"].map($);
 
 const dateTime = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
+const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
 const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
 const UNITS = [["year", 365 * 86400], ["month", 30 * 86400], ["day", 86400], ["hour", 3600], ["minute", 60]];
 function ago(time) {
@@ -19,27 +20,38 @@ function ago(time) {
 const simplify = (text) => text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
 const link = (href, props, ...children) => h("a", { href, target: "_blank", rel: "noopener", ...props }, ...children);
 
+// Difficulty types with an icon on BeatSaver
+const MODES = {
+  Standard: "Standard", OneSaber: "One Saber", NoArrows: "No Arrows", "90Degree": "90 Degree", "360Degree": "360 Degree",
+  Lightshow: "Lightshow", Lawless: "Lawless", Legacy: "Legacy",
+};
+const image = (name, alt = "") => h("img", { class: "pill-icon", src: `icons/${name}.svg`, alt });
+
 function row({ play, map }) {
   const old = Date.now() - play.time > EXPIRED;
   const player = play.bl ? `https://beatleader.com/u/${play.playerId}` : `https://scoresaber.com/u/${play.playerId}`;
-  const mode = play.mode === "Standard" ? "" : ` ${play.mode}`;
-  return h("li", {},
-    h("img", { class: "cover", src: map.cover, alt: "", loading: "lazy" }),
-    h("div", { class: "map" },
-      link(`https://beatsaver.com/maps/${play.map}`, { class: "song" }, map.song, map.sub && h("em", {}, ` ${map.sub}`)),
-      h("span", { class: "dim" }, map.artist),
-      h("span", { class: "pills" },
-        h("span", { class: `pill d-${play.diff}` }, (DIFFS[play.diff] ?? play.diff) + mode),
-        play.bl && link(`https://beatleader.com/leaderboard/global/${play.bl}`, { class: "pill" }, "BeatLeader"),
-        play.ss && link(`https://scoresaber.com/leaderboard/${play.ss}`, { class: "pill" }, "ScoreSaber"))),
-    h("div", { class: "play" },
-      link(player, { class: "song" }, play.player),
+  const diff = DIFFS[play.diff] ?? play.diff;
+  const mode = MODES[play.mode];
+  const card = h("li", { class: "card" },
+    link(`https://beatsaver.com/maps/${play.map}`, { class: "cover-link", tabindex: "-1", "aria-hidden": "true" }, h("img", { class: "cover", src: map.cover, alt: "", loading: "lazy" })),
+    h("div", { class: "info" },
+      h("p", { class: "who" }, link(player, { class: "player" }, play.player), " played"),
+      h("p", { class: "what" }, link(`https://beatsaver.com/maps/${play.map}`, { class: "song" }, map.song, map.sub && h("em", {}, ` ${map.sub}`)),
+        h("span", { class: "artist" }, map.artist)),
+      h("p", { class: "dim" }, `Mapped by ${map.mapper}`, map.uploaded && h("span", { class: "uploaded" }, `Uploaded ${date.format(new Date(map.uploaded))}`)),
+      h("div", { class: "pills" },
+        h("span", { class: `pill d-${play.diff}`, title: `${diff} ${mode ?? play.mode}` }, mode && image(play.mode.toLowerCase(), mode), mode ? diff : `${diff} ${play.mode}`),
+        play.bl && link(`https://beatleader.com/leaderboard/global/${play.bl}`, { class: "pill beatleader" }, image("beatleader"), "BeatLeader"),
+        play.ss && link(`https://scoresaber.com/leaderboard/${play.ss}`, { class: "pill scoresaber" }, image("scoresaber"), "ScoreSaber"))),
+    h("div", { class: "side" },
+      h("time", { datetime: new Date(play.time).toISOString(), title: dateTime.format(play.time) }, icon("clock"), ago(play.time)),
       h("span", { class: "dim" }, [play.acc && `${(play.acc * 100).toFixed(2)}%`, play.mods].filter(Boolean).join(" · ")),
-      h("time", { class: "dim", datetime: new Date(play.time).toISOString(), title: dateTime.format(play.time) }, ago(play.time))),
-    link(`https://www.twitch.tv/videos/${play.video}?t=${play.at}s`, {
-      class: `button ${old ? "" : "primary"}`, title: old ? "Twitch has probably deleted this VOD by now" : null,
-      "aria-label": `Watch ${play.player} play ${map.song}`,
-    }, icon("twitch"), "VOD"));
+      link(`https://www.twitch.tv/videos/${play.video}?t=${play.at}s`, {
+        class: `button twitch${old ? " old" : ""}`, title: old ? "Twitch has probably deleted this VOD by now" : null,
+        "aria-label": `Watch ${play.player} play ${map.song}`,
+      }, icon("twitch"), "VOD")));
+  card.style.setProperty("--cover", `url("${map.cover}")`);
+  return card;
 }
 
 let entries = [], shown = [], visible = 0;
@@ -55,7 +67,7 @@ function update() {
   visible = 0;
   list.replaceChildren();
   if (shown.length) showMore();
-  else { list.append(h("li", { class: "empty" }, "No plays found.")); more.hidden = true; }
+  else { list.append(h("li", { class: "card empty" }, "No plays found.")); more.hidden = true; }
 }
 
 // The blurred covers of the newest plays, behind the top of the screen
@@ -104,5 +116,5 @@ try {
   if (Number.isFinite(last)) updated.append("Updated ", h("time", { title: dateTime.format(last) }, ago(last)));
 } catch (err) {
   console.error(err);
-  list.replaceChildren(h("li", { class: "error" }, "The plays couldn't be loaded. Try reloading the page."));
+  list.replaceChildren(h("li", { class: "card error" }, "The plays couldn't be loaded. Try reloading the page."));
 }

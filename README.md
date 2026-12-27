@@ -13,6 +13,8 @@ leaderboards becomes one entry.
 | `maps.json` | The maps. |
 | `checked.json` | When each source was last collected. |
 
+The icons in `icons/` come from [BeatSaver](https://github.com/beatmaps-io/beatsaver-main).
+
 ## Setting up
 
 In the repository settings, set Pages → Source to "GitHub Actions". Then run Actions → Collect and publish.
