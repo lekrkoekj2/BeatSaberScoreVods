@@ -1,4 +1,5 @@
 [
+{"time":1798607231000,"player":"iza","playerId":"76561197972346711","map":"56419","diff":"ExpertPlus","mode":"Standard","acc":0.9365,"mods":"NF","video":"2972815493","at":4792,"bl":"5641991"},
 {"time":1798604505000,"player":"rudyYEEN","playerId":"76561198025479202","map":"2a0a9","diff":"ExpertPlus","mode":"Standard","acc":0.9393,"video":"2972486454","at":25918,"bl":"2a0a991"},
 {"time":1798593801000,"player":"rudyYEEN","playerId":"76561198025479202","map":"4e602","diff":"Expert","mode":"Standard","acc":0.9171,"video":"2972486454","at":15173,"bl":"4e60271"},
 {"time":1798593631000,"player":"Sehria_K","playerId":"76561198031152210","map":"558e7","diff":"ExpertPlus","mode":"Standard","acc":0.9227,"video":"2972576201","at":8447,"bl":"558e791"},
@@ -22,7 +23,8 @@
 {"time":1797809303000,"player":"Fatalution","playerId":"76561198161610392","map":"528d9","diff":"ExpertPlus","mode":"Standard","acc":0.964,"video":"2964443488","at":1688,"bl":"528d9xxx91"},
 {"time":1797710967000,"player":"エヘッ","playerId":"76561198878247375","map":"56482","diff":"Expert","mode":"Standard","acc":0.882,"video":"2963329150","at":1465,"bl":"56482x71"},
 {"time":1797705805000,"player":"seanvr1981","playerId":"329152","map":"2cf93","diff":"Expert","mode":"Standard","acc":0.8869,"video":"2963263145","at":622,"bl":"2cf93x71"},
-{"time":1797632301000,"player":"FEFE","playerId":"76561198041498144","map":"30f97","diff":"ExpertPlus","mode":"Standard","acc":0.9614,"video":"2962337105","at":10934,"bl":"30f9791"},
+{"time":1797632301000,"player":"FEFE","playerId":"76561198041498144","map":"30f97","diff":"ExpertPlus","mode":"Standard","acc":0.9614,"video":"2962337105","at":10934,"ss":"579632","bl":"30f9791"},
+{"time":1797613100979,"player":"ゆんゆんびーと","playerId":"76561198267128809","map":"3e7b7","diff":"ExpertPlus","mode":"Standard","acc":0.8902,"video":"2962103439","at":10497,"ss":"636047"},
 {"time":1797556771000,"player":"lexi_gamingvr","playerId":"76561199366099081","map":"51fe7","diff":"Expert","mode":"Standard","acc":0.9458,"video":"2961662182","at":5308,"bl":"51fe771"},
 {"time":1797543401486,"player":"hakonekoJP","playerId":"76561198146170293","map":"528d9","diff":"Expert","mode":"Standard","acc":0.9794,"video":"2961518094","at":3576,"ss":"2266979"},
 {"time":1797393674000,"player":"rudyYEEN","playerId":"76561198025479202","map":"4c036","diff":"ExpertPlus","mode":"Standard","acc":0.8761,"video":"2959766527","at":24577,"ss":"703011","bl":"4c036x91"},
