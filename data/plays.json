@@ -1,4 +1,6 @@
 [
+{"time":1798839921000,"player":"FEFE","playerId":"76561198041498144","map":"56419","diff":"ExpertPlus","mode":"Standard","acc":0.946,"video":"2975198319","at":4800,"bl":"56419x91"},
+{"time":1798835493000,"player":"FEFE","playerId":"76561198041498144","map":"471f6","diff":"Expert","mode":"Standard","acc":0.9641,"video":"2975198319","at":416,"bl":"471f671"},
 {"time":1798812481000,"player":"赤髪芋娘は酒を控える夢を見る","playerId":"76561199271244875","map":"558e7","diff":"ExpertPlus","mode":"Standard","acc":0.9605,"video":"2974839793","at":8927,"bl":"558e791"},
 {"time":1798718050000,"player":"赤髪芋娘は酒を控える夢を見る","playerId":"76561199271244875","map":"558e7","diff":"ExpertPlus","mode":"Standard","acc":0.9375,"video":"2973929326","at":10217,"bl":"558e791"},
 {"time":1798656753000,"player":"Tiku","playerId":"76561198087536397","map":"56419","diff":"ExpertPlus","mode":"Standard","acc":0.9656,"video":"2973255375","at":4740,"bl":"56419x91"},
@@ -21,6 +23,7 @@
 {"time":1797999771000,"player":"iza","playerId":"76561197972346711","map":"4e603","diff":"Expert","mode":"Standard","acc":0.9642,"video":"2966480914","at":1395,"bl":"4e60371"},
 {"time":1797995204000,"player":"Sehria_K","playerId":"76561198031152210","map":"34a6e","diff":"ExpertPlus","mode":"Standard","acc":0.9412,"video":"2966248792","at":14842,"bl":"34a6e91"},
 {"time":1797981810000,"player":"Sehria_K","playerId":"76561198031152210","map":"4e603","diff":"Expert","mode":"Standard","acc":0.9384,"video":"2966248792","at":1468,"bl":"4e60371"},
+{"time":1797966000898,"player":"ThatsJodie","playerId":"76561198028510587","map":"4e603","diff":"Expert","mode":"Standard","acc":0.9192,"video":"2966044298","at":346,"ss":"2271341"},
 {"time":1797946336000,"player":"Mugiwara","playerId":"76561198234784912","map":"3a6ad","diff":"Hard","mode":"Standard","acc":0.8111,"video":"2965758775","at":6297,"ss":"597149","bl":"3a6adx51"},
 {"time":1797847535000,"player":"huskypupgaming","playerId":"76561198072438411","map":"2ce8e","diff":"Expert","mode":"Standard","acc":0.9264,"video":"2964712724","at":14612,"bl":"2ce8e71"},
 {"time":1797817161000,"player":"Mlixian","playerId":"76561198126109707","map":"4e602","diff":"Expert","mode":"Standard","acc":0.8622,"video":"2964491489","at":5652,"bl":"4e60271"},
